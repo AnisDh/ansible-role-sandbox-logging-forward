@@ -2,5 +2,5 @@
 $RepeatedMsgReduction off 
 
 # this is the most important part
-$template KYPOSANDBOXFORWARDER,"<%PRI%>%PROTOCOL-VERSION% %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% %msg%\n"
+$template KYPOSANDBOXFORWARDER,"<%PRI%>%PROTOCOL-VERSION% %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID%  [kypo some-ip-info=66.55.88.4 next-property=someProp] %msg%\n"
 *.*  @@{{ clc_man_ip }}:{{ clc_syslog_target_port }};KYPOSANDBOXFORWARDER
