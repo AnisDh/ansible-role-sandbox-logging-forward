@@ -1,11 +1,10 @@
 ---
 # tasks file for rsysloging-server
  
-- name: check existence of required variables
-  fail:
-      msg: required variable '{{ item.key }}' is undefined
-  when: item.value is undefined or not item.value
-  with_dict: '{{ clc_required_vars }}'
+- name: "Assert all required variables are set"
+  fail: msg="Variable '{{ item }}' is not defined!"
+  when: item not in vars
+  with_items: "{{ clc_required_vars }}"
 
 - name: Install gnutls plugin for rsyslog
   apt:
