@@ -1,4 +1,4 @@
 ---
-clc_syslog_usr: ubuntu  
-clc_syslog_grp: ubuntu
-clc_interface_name: enp0s8
+kslf_syslog_usr: ubuntu  
+kslf_syslog_grp: ubuntu
+kslf_interface_name: enp0s8

@@ -1,11 +1,11 @@
 ---
-clc_required_vars:
-  - clc_priv_drop_to_syslog
-  - clc_sandbox_name
-  - clc_man_ip  
-  - clc_pool_id
-  - clc_sandbox_id
-clc_syslog_target_port: "514"
-clc_syslog_usr:
-clc_syslog_grp:
-clc_interface_name:
+kslf_required_vars:
+  - kslf_priv_drop_to_syslog
+  - kslf_sandbox_name
+  - kslf_man_ip  
+  - kslf_pool_id
+  - kslf_sandbox_id
+kslf_syslog_target_port: "514"
+kslf_syslog_usr:
+kslf_syslog_grp:
+kslf_interface_name:
