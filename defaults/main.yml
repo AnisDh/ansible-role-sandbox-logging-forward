@@ -1,0 +1,11 @@
+---
+clc_required_vars:
+  - clc_priv_drop_to_syslog
+  - clc_sandbox_name
+  - clc_man_ip  
+  - clc_pool_id
+  - clc_sandbox_id
+
+clc_syslog_usr:
+clc_syslog_grp:
+clc_interface_name:
