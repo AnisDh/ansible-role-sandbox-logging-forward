@@ -1,4 +1,3 @@
-
 # Use standard RFC5424 log format for local logs
 $ActionFileDefaultTemplate RSYSLOG_SyslogProtocol23Format
 
@@ -6,5 +5,5 @@ $ActionFileDefaultTemplate RSYSLOG_SyslogProtocol23Format
 $RepeatedMsgReduction off 
 
 # this is the most important part
-$template KYPOSANDBOXFORWARDER,"<%PRI%>%PROTOCOL-VERSION% %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo-metadata sanbox_name={{ kypo_global_sandbox_name }}, pool_id={{ kypo_global_pool_id }}, sandbox_id={{ kypo_global_sandbox_allocation_unit_id }}]%msg%\n"
+$template KYPOSANDBOXFORWARDER,"<%PRI%>%PROTOCOL-VERSION% %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo-metadata@0 sanbox_name={{ kypo_global_sandbox_name }} pool_id={{ kypo_global_pool_id }} sandbox_id={{ kypo_global_sandbox_allocation_unit_id }}]%msg%\n"
 *.*  @@{{ kslf_man_ip }}:{{ kslf_syslog_target_port }};KYPOSANDBOXFORWARDER
