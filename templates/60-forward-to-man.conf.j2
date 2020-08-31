@@ -1,11 +1,7 @@
-# Use standard RFC5424 log format for local logs
-#$ActionFileDefaultTemplate RSYSLOG_SyslogProtocol23Format
-
 # The line below should be in global config, or in the file with highest priority (lowest filename).
 $RepeatedMsgReduction off 
 
 # template
 $template KYPOSANDBOXFORWARDER,"<%PRI%>%PROTOCOL-VERSION% %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo-metadata@0 sanbox_name={{ kypo_global_sandbox_name }} pool_id={{ kypo_global_pool_id }} sandbox_id={{ kypo_global_sandbox_allocation_unit_id }}]%msg%\n"
 # redirect to man
-# "(o)" configures proper framing
-*.*  @@(o){{ kslf_man_ip }}:{{ kslf_syslog_target_port }};KYPOSANDBOXFORWARDER
+*.*  @@{{ kslf_man_ip }}:{{ kslf_syslog_target_port }};KYPOSANDBOXFORWARDER
