@@ -3,6 +3,12 @@ KYPO Sandbox Forward to MAN
 
 This role provides forwarding to MAN.
 
+## Authors
+
+Name          | Email          
+------------- | ------------
+Pavel Šeda    |   441048@mail.muni.cz
+
 Example Playbook
 ----------------
 ```
