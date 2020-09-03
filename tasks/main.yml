@@ -6,10 +6,6 @@
   when: item not in vars
   with_items: "{{ kslf_required_vars }}"
 
-- name: Install gnutls plugin for rsyslog
-  apt:
-    name: rsyslog-gnutls
-    
 - name: "60-forward-to-man.conf"
   template:
     src: 60-forward-to-man.conf.j2
