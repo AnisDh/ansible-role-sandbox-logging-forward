@@ -2,6 +2,6 @@
 $RepeatedMsgReduction off 
 
 # template
-$template KYPOSANDBOXFORWARDER,"%PRI%1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo-metadata@0 sanbox_name=\"{{ kypo_global_sandbox_name }}\" pool_id=\"{{ kypo_global_pool_id }}\" sandbox_id=\"{{ kypo_global_sandbox_allocation_unit_id }}\"]%msg%\n"
+$template KYPOSANDBOXFORWARDER,"<34>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo-metadata@0 sanbox_name=\"{{ kypo_global_sandbox_name }}\" pool_id=\"{{ kypo_global_pool_id }}\" sandbox_id=\"{{ kypo_global_sandbox_allocation_unit_id }}\"]%msg%\n"
 # redirect to man
 *.*  @@{{ kslf_man_ip }}:{{ kslf_syslog_target_port }};KYPOSANDBOXFORWARDER
