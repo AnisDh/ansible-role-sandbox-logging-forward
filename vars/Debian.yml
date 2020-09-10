@@ -1,4 +1,0 @@
----
-kslf_syslog_usr: debian
-kslf_syslog_grp: debian
-kslf_interface_name: eth1
