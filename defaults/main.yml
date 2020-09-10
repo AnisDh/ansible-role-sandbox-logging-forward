@@ -1,11 +1,7 @@
 ---
 kslf_required_vars:
-  - kslf_priv_drop_to_syslog
   - kslf_sandbox_name
   - kslf_man_ip  
   - kslf_pool_id
   - kslf_sandbox_id
 kslf_syslog_target_port: "514"
-kslf_syslog_usr:
-kslf_syslog_grp:
-kslf_interface_name:

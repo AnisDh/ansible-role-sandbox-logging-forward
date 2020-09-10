@@ -1,4 +1,0 @@
----
-kslf_syslog_usr: root
-kslf_syslog_grp: root
-kslf_interface_name: eth1
