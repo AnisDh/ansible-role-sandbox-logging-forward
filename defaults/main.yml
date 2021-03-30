@@ -5,3 +5,4 @@ kslf_required_vars:
   - kslf_pool_id
   - kslf_sandbox_id
 kslf_syslog_target_port: "514"
+kslf_syslog_target_protocol: "tcp"

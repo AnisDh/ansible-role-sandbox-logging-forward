@@ -16,6 +16,7 @@ Mandatory parameters
 
 Optional parameters
 * `kslf_syslog_target_port` - Syslog target port
+* `kslf_syslog_target_protocol` - Transport protocol. Both `tcp` and `udp` are supported.
 
 ## Example Playbook
 
