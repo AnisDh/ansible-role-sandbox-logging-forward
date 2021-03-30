@@ -6,3 +6,5 @@ kslf_required_vars:
   - kslf_sandbox_id
 kslf_syslog_target_port: "514"
 kslf_syslog_target_protocol: "tcp"
+kslf_path_to_ca_pem:
+kslf_ca_directory: /etc/rsyslog.d/ca.d

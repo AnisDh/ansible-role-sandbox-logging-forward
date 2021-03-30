@@ -3,8 +3,12 @@
  
 - name: "Assert all required variables are set"
   fail: msg="Variable '{{ item }}' is not defined!"
-  when: item not in vars
+  when: item not in vars 
   with_items: "{{ kslf_required_vars }}"
+
+- name: Include TLS configuration 
+  include_tasks: tls-configuration.yml
+  when: kslf_path_to_ca_pem
 
 - name: "60-forward-to-man.conf"
   template:
