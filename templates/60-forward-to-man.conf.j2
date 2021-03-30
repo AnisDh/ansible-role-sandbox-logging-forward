@@ -1,7 +1,25 @@
 # The line below should be in global config, or in the file with highest priority (lowest filename).
 $RepeatedMsgReduction off 
 
+{% if kslf_path_to_ca_pem %}
+#Authentication and encryption section
+
+# Make gtls driver the default
+$DefaultNetstreamDriver gtls
+$DefaultNetstreamDriverCAFile {{ kslf_ca_directory }}/{{ kslf_path_to_ca_pem | basename }}
+
+# Authentication mode to be used during TLS handshake
+$ActionSendStreamDriverAuthMode x509/name
+
+# Specify remote peer’s identifier
+$ActionSendStreamDriverPermittedPeer {{ kslf_man_ip }}
+
+# Run driver in TLS-only mode
+$ActionSendStreamDriverMode 1 
+{% endif %}
+
 # template
 $template KYPOSANDBOXFORWARDER,"<34>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo sandbox_name=\"{{ kslf_sandbox_name }}\" pool_id=\"{{ kslf_pool_id }}\" sandbox_id=\"{{ kslf_sandbox_id }}\"] %msg%\n"
 # redirect to man
 *.*  {{ '@' if kslf_syslog_target_protocol == 'udp' else '@@' }}{{ kslf_man_ip }}:{{ kslf_syslog_target_port }};KYPOSANDBOXFORWARDER
+

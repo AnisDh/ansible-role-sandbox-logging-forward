@@ -1,0 +1,21 @@
+ - name: check that TCP protocol is set 
+  fail:
+      msg: the TCP protocol must be used
+  when: kslf_syslog_target_protocol != tcp
+
+- name: Install rsyslog gnutls 
+  apt:
+    name: rsyslog-gnutls
+    update_cache: yes
+
+- name: Creates directory for CA 
+  file:
+    path: "{{ kslf_ca_directory }}"
+    state: directory
+
+- name: Copy required ca.pem
+  copy:
+    src: "{{ kslf_path_to_ca_pem }}"
+    dest: "{{ kslf_ca_directory }}/{{ kslf_path_to_ca_pem | basename }}"
+    mode: u=rw,g=r,o=r
+
