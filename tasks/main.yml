@@ -7,8 +7,8 @@
   with_items: "{{ kslf_required_vars }}"
 
 - name: Include TLS configuration 
-  include_tasks: tls-configuration.yml
-  when: kslf_path_to_ca_pem
+  include_tasks: configure-tls.yml
+  when: kslf_rsyslog_ca_cert_file
 
 - name: "60-forward-to-man.conf"
   template:

@@ -1,0 +1,26 @@
+- name: check that TCP protocol is set 
+  fail:
+      msg: the TCP protocol must be used
+  when: kslf_syslog_target_protocol != "tcp"
+
+- name: Install rsyslog gnutls 
+  apt:
+    name: rsyslog-gnutls
+    update_cache: yes
+
+- name: create cert.d directory
+  file:
+    path: "{{ kslf_rsyslog_cert_directory }}"
+    state: directory
+
+- name: copy available cert files
+  copy:
+    src: "{{ item }}"
+    dest: "{{ kslf_rsyslog_cert_directory }}/{{ item | basename }}"
+    mode: u=rw,g=r,o=r
+  when: item 
+  loop: 
+    - '{{ kslf_rsyslog_key_file }}'   
+    - '{{ kslf_rsyslog_cert_file }}'
+    - '{{ kslf_rsyslog_ca_cert_file }}'
+    

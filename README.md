@@ -17,7 +17,14 @@ Mandatory parameters
 Optional parameters
 * `kslf_syslog_target_port` - Syslog target port
 * `kslf_syslog_target_protocol` - Transport protocol. Both `tcp` and `udp` are supported.
-* `kslf_path_to_ca_pem` - CA certificate used for TLS. Define this variable to enable encrypted communication. TCP protocol must be set.
+
+### Encrypted communication
+To use encrypted communication you must set `kslf_syslog_target_protocol` to `tcp` and set the following parameter: 
+* `kslf_rsyslog_ca_cert_file` - Path to the trusted CA certificate.
+
+To use **mutual authentication** set the following parameters:
+* `kslf_rsyslog_cert_file` - Path to the client certificate in PEM format matching the private key set in the `kslf_rsyslog_key_file`.
+* `kslf_rsyslog_key_file` - Path to the unencrypted client private key in PEM format. Define this variable to enable **encrypted communication**. TCP protocol must be set.
 
 ## Example Playbook
 
