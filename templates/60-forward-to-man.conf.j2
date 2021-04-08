@@ -1,18 +1,21 @@
 # The line below should be in global config, or in the file with highest priority (lowest filename).
 $RepeatedMsgReduction off 
 
-{% if kslf_path_to_ca_pem %}
+
+{% if kslf_rsyslog_ca_cert_file %}
 #Authentication and encryption section
 
 # Make gtls driver the default
 $DefaultNetstreamDriver gtls
-$DefaultNetstreamDriverCAFile {{ kslf_ca_directory }}/{{ kslf_path_to_ca_pem | basename }}
+$DefaultNetstreamDriverCAFile {{ kslf_rsyslog_cert_directory }}/{{ kslf_rsyslog_ca_cert_file | basename }}
+
+{% if kslf_rsyslog_cert_file and kslf_rsyslog_key_file %}
+$DefaultNetstreamDriverCertFile {{ kslf_rsyslog_cert_directory }}/{{ kslf_rsyslog_cert_file | basename }}
+$DefaultNetstreamDriverKeyFile {{ kslf_rsyslog_cert_directory }}/{{ kslf_rsyslog_key_file | basename }}
+{% endif %}
 
 # Authentication mode to be used during TLS handshake
 $ActionSendStreamDriverAuthMode x509/name
-
-# Specify remote peer’s identifier
-$ActionSendStreamDriverPermittedPeer {{ kslf_man_ip }}
 
 # Run driver in TLS-only mode
 $ActionSendStreamDriverMode 1 
