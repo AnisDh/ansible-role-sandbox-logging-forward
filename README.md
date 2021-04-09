@@ -1,5 +1,4 @@
 
-
 This role deploys Elasticsearch, Logstash and optionally Kibana behind Nginx HTTPS reverse proxy for KYPO.
 
 
@@ -46,7 +45,7 @@ To use **mutual authentication** set the following parameters:
       - hosts
   become: true
   roles:
-    - role: kypo-sandbox-logging-forward
+    - role: sandbox-logging-forward
       slf_destination_ip: "{{ hostvars['central_syslog'].central_syslog_ip_address }}"
       slf_sandbox_id: "{{ kypo_global_sandbox_allocation_unit_id }}"
 
