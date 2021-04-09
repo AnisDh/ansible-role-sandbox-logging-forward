@@ -4,14 +4,14 @@
 - name: "Assert all required variables are set"
   fail: msg="Variable '{{ item }}' is not defined!"
   when: item not in vars 
-  with_items: "{{ kslf_required_vars }}"
+  with_items: "{{ slf_required_vars }}"
 
 - name: Include TLS configuration 
   include_tasks: configure-tls.yml
-  when: kslf_rsyslog_ca_cert_file
+  when: slf_destination_protocol == "tls"
 
 - name: "60-forward-to-man.conf"
   template:
     src: 60-forward-to-man.conf.j2
     dest: /etc/rsyslog.d/60-forward-to-man.conf
-  notify: kslf_rsyslog_restart
+  notify: slf_rsyslog_restart

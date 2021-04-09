@@ -1,17 +1,16 @@
 # The line below should be in global config, or in the file with highest priority (lowest filename).
 $RepeatedMsgReduction off 
 
-
-{% if kslf_rsyslog_ca_cert_file %}
+{% if slf_rsyslog_ca_cert_file %}
 #Authentication and encryption section
 
 # Make gtls driver the default
 $DefaultNetstreamDriver gtls
-$DefaultNetstreamDriverCAFile {{ kslf_rsyslog_cert_directory }}/{{ kslf_rsyslog_ca_cert_file | basename }}
+$DefaultNetstreamDriverCAFile {{ slf_rsyslog_cert_directory }}/{{ slf_rsyslog_ca_cert_file | basename }}
 
-{% if kslf_rsyslog_cert_file and kslf_rsyslog_key_file %}
-$DefaultNetstreamDriverCertFile {{ kslf_rsyslog_cert_directory }}/{{ kslf_rsyslog_cert_file | basename }}
-$DefaultNetstreamDriverKeyFile {{ kslf_rsyslog_cert_directory }}/{{ kslf_rsyslog_key_file | basename }}
+{% if slf_rsyslog_cert_file and slf_rsyslog_key_file %}
+$DefaultNetstreamDriverCertFile {{ slf_rsyslog_cert_directory }}/{{ slf_rsyslog_cert_file | basename }}
+$DefaultNetstreamDriverKeyFile {{ slf_rsyslog_cert_directory }}/{{ slf_rsyslog_key_file | basename }}
 {% endif %}
 
 # Authentication mode to be used during TLS handshake
@@ -22,7 +21,7 @@ $ActionSendStreamDriverMode 1
 {% endif %}
 
 # template
-$template KYPOSANDBOXFORWARDER,"<34>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo sandbox_name=\"{{ kslf_sandbox_name }}\" pool_id=\"{{ kslf_pool_id }}\" sandbox_id=\"{{ kslf_sandbox_id }}\"] %msg%\n"
+$template KYPOSANDBOXFORWARDER,"<34>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo {%- if slf_sandbox_name -%} sandbox_name=\"{{ slf_sandbox_name }}\" {% endif %} {%- if slf_pool_id -%}pool_id=\"{{ slf_pool_id }}\"{%- endif %} sandbox_id=\"{{ slf_sandbox_id }}\"] %msg%\n"
 # redirect to man
-*.*  {{ '@' if kslf_syslog_target_protocol == 'udp' else '@@' }}{{ kslf_man_ip }}:{{ kslf_syslog_target_port }};KYPOSANDBOXFORWARDER
+*.*  {{ '@' if slf_destination_protocol == 'udp' else '@@' }}{{ slf_destination_ip }}:{{ slf_destination_port }};KYPOSANDBOXFORWARDER
 
