@@ -1,30 +1,41 @@
-# KYPO Sandbox Forward to MAN
 
-This role provides forwarding to MAN.
+
+This role deploys Elasticsearch, Logstash and optionally Kibana behind Nginx HTTPS reverse proxy for KYPO.
+
+
+# Ansible role - KYPO Sandbox Logging Forwarding
+
+This role provides forwarding of the local logs from the sandbox host to the specified remote host.
+
+[[_TOC_]]
 
 ## Requirements
 
-No requirements
+* This role requires root access, so you either need to specify `become` directive as a global or while invoking the role.
+
+    ```yml
+    become: yes
+    ```
 
 ## Role parameters
 
 Mandatory parameters
-* `kslf_sandbox_name` - Sandbox name
-* `kslf_man_ip` - IP address of MAN 
-* `kslf_pool_id` - Pool id
-* `kslf_sandbox_id` - Sandbox id
+* `slf_destination_ip` - Remote host destination IP address.
+* `slf_sandbox_id` - Sandbox ID. 
 
 Optional parameters
-* `kslf_syslog_target_port` - Syslog target port
-* `kslf_syslog_target_protocol` - Transport protocol. Both `tcp` and `udp` are supported.
+* `slf_sandbox_name` - Sandbox name (default: `None`).
+* `slf_pool_id` - Pool ID (default: `None`).
+* `slf_destination_port` - Remote host destination port (default: `514`).
+* `slf_destination_protocol` - The transport protocol used for transmission of the logs to the remote host. Values 'tcp', 'tls' and 'udp' are supported. (default: `tcp`).
 
 ### Encrypted communication
-To use encrypted communication you must set `kslf_syslog_target_protocol` to `tcp` and set the following parameter: 
-* `kslf_rsyslog_ca_cert_file` - Path to the trusted CA certificate.
+To use encrypted communication you must set `slf_destination_protocol` to `tls` and set the following parameter:
+* `slf_rsyslog_ca_cert_file` - Path to the trusted CA certificate (default: `None`).
 
 To use **mutual authentication** set the following parameters:
-* `kslf_rsyslog_cert_file` - Path to the client certificate in PEM format matching the private key set in the `kslf_rsyslog_key_file`.
-* `kslf_rsyslog_key_file` - Path to the unencrypted client private key in PEM format. Define this variable to enable **encrypted communication**. TCP protocol must be set.
+* `slf_rsyslog_cert_file` - Path to the client certificate in PEM format matching the private key set in the `slf_rsyslog_key_file` (default: `None`).
+* `slf_rsyslog_key_file` - Path to the unencrypted client private key in PEM format. Define this variable to enable **encrypted communication** (default: `None`). TCP protocol must be set.
 
 ## Example Playbook
 
@@ -35,17 +46,10 @@ To use **mutual authentication** set the following parameters:
   become: true
   roles:
     - role: kypo-sandbox-logging-forward
-      kslf_sandbox_name: "{{ kypo_global_sandbox_name }}" 
-      kslf_man_ip: "{{ hostvars['man'].man_ip_address }}"
-      kslf_pool_id: "{{ kypo_global_pool_id }}"
-      kslf_sandbox_id: "{{ kypo_global_sandbox_allocation_unit_id }}"
+      slf_destination_ip: "{{ hostvars['central_syslog'].central_syslog_ip_address }}"
+      slf_sandbox_id: "{{ kypo_global_sandbox_allocation_unit_id }}"
 
 ```
 
 ## Caution
 Please make sure you have synchronized time of the VMs with the desired remote system, e.g. your local computer.  
-
-License
--------
-
-MIT

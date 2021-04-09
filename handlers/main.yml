@@ -1,5 +1,5 @@
 ---
-- name: kslf_rsyslog_restart
+- name: slf_rsyslog_restart
   service:
     name: rsyslog
     state: restarted

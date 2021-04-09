@@ -1,12 +1,15 @@
 ---
-kslf_required_vars:
-  - kslf_sandbox_name
-  - kslf_man_ip  
-  - kslf_pool_id
-  - kslf_sandbox_id
-kslf_syslog_target_port: "514"
-kslf_syslog_target_protocol: "tcp"
-kslf_rsyslog_key_file:
-kslf_rsyslog_cert_file:
-kslf_rsyslog_ca_cert_file:
-kslf_rsyslog_cert_directory: /etc/rsyslog.d/cert.d
+slf_required_vars:
+  - slf_destination_ip
+  - slf_sandbox_id
+
+slf_sandbox_name:
+slf_pool_id:
+
+slf_destination_port: "514"
+slf_destination_protocol: "tcp"
+
+slf_rsyslog_key_file:
+slf_rsyslog_cert_file:
+slf_rsyslog_ca_cert_file:
+slf_rsyslog_cert_directory: /etc/rsyslog.d/cert.d
