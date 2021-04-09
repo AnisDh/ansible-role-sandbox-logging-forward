@@ -1,6 +1,6 @@
-- name: check that TCP protocol is set 
+- name: check that CA certificate is set 
   fail:
-      msg: the TCP protocol must be used
+      msg: the CA certificate must be set
   when: item not in vars or not vars[item]
   loop:
       - slf_rsyslog_ca_cert_file

@@ -8,6 +8,7 @@ slf_pool_id:
 
 slf_destination_port: "514"
 slf_destination_protocol: "tcp"
+slf_forward_log_severity: '*'
 
 slf_rsyslog_key_file:
 slf_rsyslog_cert_file:
