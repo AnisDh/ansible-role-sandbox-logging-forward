@@ -28,6 +28,7 @@ Optional parameters
 * `slf_pool_id` - Pool ID (default: `None`).
 * `slf_destination_port` - Remote host destination port (default: `514`).
 * `slf_destination_protocol` - The transport protocol used for transmission of the logs to the remote host. Values 'tcp', 'tls' and 'udp' are supported. (default: `tcp`).
+* `slf_forward_log_severity` - Severity of the forwarded log entries (default: `*`).
 
 ### Encrypted communication
 To use encrypted communication you must set `slf_destination_protocol` to `tls` and set the following parameter:
@@ -52,4 +53,5 @@ To use **mutual authentication** set the following parameters:
 ```
 
 ## Caution
-Please make sure you have synchronized time of the VMs with the desired remote system, e.g. your local computer.  
+
+Please make sure you have synchronized time of the VMs with the desired remote system, e.g. your local computer.

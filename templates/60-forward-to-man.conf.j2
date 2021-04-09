@@ -21,7 +21,14 @@ $ActionSendStreamDriverMode 1
 {% endif %}
 
 # template
-$template KYPOSANDBOXFORWARDER,"<34>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %APP-NAME% %PROCID% %MSGID% [kypo {%- if slf_sandbox_name -%} sandbox_name=\"{{ slf_sandbox_name }}\" {% endif %} {%- if slf_pool_id -%}pool_id=\"{{ slf_pool_id }}\"{%- endif %} sandbox_id=\"{{ slf_sandbox_id }}\"] %msg%\n"
+$template KYPOSANDBOXFORWARDER,"<%PRI%>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %$.my-app-name% %PROCID% %MSGID% [kypo {%- if slf_sandbox_name -%} sandbox_name=\"{{ slf_sandbox_name }}\" {% endif %} {%- if slf_sandbox_name -%}pool_id=\"{{ slf_pool_id }}\"{%- endif %} sandbox_id=\"{{ slf_sandbox_id }}\"] %msg%\n"
+
+if ($APP-NAME == '') then {
+  set $.my-app-name = '-';
+} else {
+  set $.my-app-name = $APP-NAME;
+}
+
 # redirect to man
-*.*  {{ '@' if slf_destination_protocol == 'udp' else '@@' }}{{ slf_destination_ip }}:{{ slf_destination_port }};KYPOSANDBOXFORWARDER
+*.{{ slf_forward_log_severity }};auth,authpriv.none  {{ '@' if slf_destination_protocol == 'udp' else '@@' }}{{ slf_destination_ip }}:{{ slf_destination_port }};KYPOSANDBOXFORWARDER
 
