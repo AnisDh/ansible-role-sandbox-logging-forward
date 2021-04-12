@@ -1,7 +1,7 @@
 # The line below should be in global config, or in the file with highest priority (lowest filename).
 $RepeatedMsgReduction off 
 
-{% if slf_rsyslog_ca_cert_file %}
+{% if slf_destination_protocol == "tls" %}
 #Authentication and encryption section
 
 # Make gtls driver the default
