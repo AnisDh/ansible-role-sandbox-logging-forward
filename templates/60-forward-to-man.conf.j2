@@ -30,5 +30,5 @@ if ($APP-NAME == '') then {
 }
 
 # redirect to man
-*.{{ slf_forward_log_severity }};auth,authpriv.none  {{ '@' if slf_destination_protocol == 'udp' else '@@' }}{{ slf_destination_ip }}:{{ slf_destination_port }};KYPOSANDBOXFORWARDER
+*.{{ slf_forward_log_severity }};auth,authpriv.none  {{ '@' if slf_destination_protocol == 'udp' else '@@' }}{{ slf_destination }}:{{ slf_destination_port }};KYPOSANDBOXFORWARDER
 
