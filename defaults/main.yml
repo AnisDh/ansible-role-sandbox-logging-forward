@@ -1,6 +1,6 @@
 ---
 slf_required_vars:
-  - slf_destination_ip
+  - slf_destination
   - slf_sandbox_id
 
 slf_sandbox_name:

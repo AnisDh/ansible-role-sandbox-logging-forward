@@ -19,7 +19,7 @@ This role provides forwarding of the local logs from the sandbox host to the spe
 ## Role parameters
 
 Mandatory parameters
-* `slf_destination_ip` - Remote host destination IP address.
+* `slf_destination_ip` - A resolvable hostname or IP address of the destination log host.
 * `slf_sandbox_id` - Sandbox ID. 
 
 Optional parameters
