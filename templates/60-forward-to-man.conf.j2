@@ -21,7 +21,7 @@ $ActionSendStreamDriverMode 1
 {% endif %}
 
 # template
-$template KYPOSANDBOXFORWARDER,"<%PRI%>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %$.my-app-name% %PROCID% %MSGID% [kypo {%+ if slf_sandbox_name -%} sandbox_name=\"{{ slf_sandbox_name }}\" {% endif %} {%- if slf_pool_id -%} pool_id=\"{{ slf_pool_id }}\" {% endif -%} sandbox_id=\"{{ slf_sandbox_id }}\"] %msg%\n"
+$template KYPOSANDBOXFORWARDER,"<%PRI%>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %$.my-app-name% %PROCID% %MSGID% [kypo {% if slf_sandbox_name -%} sandbox_name=\"{{ slf_sandbox_name }}\" {% endif %} {%- if slf_pool_id -%} pool_id=\"{{ slf_pool_id }}\" {% endif -%} sandbox_id=\"{{ slf_sandbox_id }}\"] %msg%\n"
 
 if ($APP-NAME == '') then {
   set $.my-app-name = '-';
