@@ -45,7 +45,7 @@ To use **mutual authentication** set the following parameters:
   become: true
   roles:
     - role: sandbox-logging-forward
-      slf_destination_ip: "{{ hostvars['central_syslog'].central_syslog_ip_address }}"
+      slf_destination: "{{ hostvars['central_syslog'].central_syslog_ip_address }}"
       slf_sandbox_id: "{{ kypo_global_sandbox_allocation_unit_id }}"
 
 ```
