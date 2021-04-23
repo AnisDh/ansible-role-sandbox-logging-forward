@@ -33,20 +33,19 @@ To use **mutual authentication** set the following parameters:
 * `slf_rsyslog_cert_file` - Path to the client certificate in PEM format matching the private key set in the `slf_rsyslog_key_file` (default: `None`).
 * `slf_rsyslog_key_file` - Path to the unencrypted client private key in PEM format. Define this variable to enable **encrypted communication** (default: `None`). TCP protocol must be set.
 
-## Example Playbook
+## Example
+
+The simplest example of sandbox logging forward configuration.
 
 ```
-- hosts:
-      - routers
-      - hosts
-  become: true
-  roles:
-    - role: sandbox-logging-forward
-      slf_destination: "{{ hostvars['central_syslog'].central_syslog_ip_address }}"
-      slf_sandbox_id: "{{ kypo_global_sandbox_allocation_unit_id }}"
+roles:
+  - role: sandbox-logging-forward
+    slf_destination: 192.168.0.5
+    slf_sandbox_id: sandbox-1
+    become: yes
 
 ```
 
 ## Caution
 
-Please make sure you have synchronized time of the VMs with the desired remote system, e.g. your local computer.
+Please make sure you have synchronized time of the VMs with the desired remote system, e.g. your local computer. See [chrony](https://gitlab.ics.muni.cz/muni-kypo/ansible-roles/chrony) for Linux time configuration or [w32time](https://gitlab.ics.muni.cz/muni-kypo/ansible-roles/w32time) for Windows time configuration.
