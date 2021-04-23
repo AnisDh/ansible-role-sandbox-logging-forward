@@ -1,6 +1,3 @@
-This role deploys Elasticsearch, Logstash and optionally Kibana behind Nginx HTTPS reverse proxy for KYPO.
-
-
 # Ansible role - KYPO Sandbox Logging Forwarding
 
 This role provides forwarding of the local logs from the sandbox host to the specified remote host.
