@@ -24,6 +24,7 @@ Optional parameters
 * `slf_destination_port` - Remote host destination port (default: `514`).
 * `slf_destination_protocol` - The transport protocol used for transmission of the logs to the remote host. Values 'tcp', 'tls' and 'udp' are supported. (default: `tcp`).
 * `slf_forward_log_severity` - Severity of the forwarded log entries (default: `*`).
+* `slf_tag_regexes` - Filter messages based on the Syslog tags that matches one of these regexes (default: `['bash.command', 'msf.command']`)
 
 ### Encrypted communication
 To use encrypted communication you must set `slf_destination_protocol` to `tls` and set the following parameter:
