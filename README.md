@@ -16,11 +16,21 @@ This role provides forwarding of the local logs from the sandbox host to the spe
 
 Mandatory parameters
 * `slf_destination` - A resolvable hostname or IP address of the destination log host.
-* `slf_sandbox_id` - Sandbox ID. 
+
+Other mandatory parameters that depend on the value of `slf_local_env` (default: `False`) parameter:
+1. **Cloud environment**: 
+    * `slf_sandbox_id` - Sandbox ID. 
+    * `slf_pool_id` - Pool ID.
+2. **Local environment**: 
+    * `slf_user_id` - User ID.
+    * `slf_access_token` - Access token of the training instance.
+   
+Mandatory parameters - local environment 
+* `slf_user_id` - User ID.
+* `slf_access_token` - Access token of the training instance. 
 
 Optional parameters
 * `slf_sandbox_name` - Sandbox name (default: `None`).
-* `slf_pool_id` - Pool ID (default: `None`).
 * `slf_destination_port` - Remote host destination port (default: `514`).
 * `slf_destination_protocol` - The transport protocol used for transmission of the logs to the remote host. Values 'tcp', 'tls' and 'udp' are supported. (default: `tcp`).
 * `slf_forward_log_severity` - Severity of the forwarded log entries (default: `*`).

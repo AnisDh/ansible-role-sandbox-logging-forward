@@ -3,8 +3,16 @@
  
 - name: "Assert all required variables are set"
   fail: msg="Variable '{{ item }}' is not defined!"
-  when: item not in vars 
+  when: item not in vars
   with_items: "{{ slf_required_vars }}"
+
+- name: Assert local variables
+  include_tasks: assert-local-variables.yml
+  when: slf_local_env
+
+- name: Assert cloud variables
+  include_tasks: assert-cloud-variables.yml
+  when: not slf_local_env
 
 - name: Include TLS configuration 
   include_tasks: configure-tls.yml
