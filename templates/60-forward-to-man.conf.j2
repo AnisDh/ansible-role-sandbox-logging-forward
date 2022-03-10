@@ -21,7 +21,15 @@ $ActionSendStreamDriverMode 1
 {% endif %}
 
 # template
-$template KYPOSANDBOXFORWARDER,"<%PRI%>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %$.my-app-name% %PROCID% %MSGID% [kypo {% if slf_sandbox_name -%} sandbox_name=\"{{ slf_sandbox_name }}\" {% endif %} {%- if slf_pool_id -%} pool_id=\"{{ slf_pool_id }}\" {% endif -%} sandbox_id=\"{{ slf_sandbox_id }}\"] %$!msg%\n"
+{% if slf_local_env -%}
+
+$template KYPOSANDBOXFORWARDER,"<%PRI%>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %$.my-app-name% %PROCID% %MSGID% [kypo {% if slf_sandbox_name -%} sandbox_name=\"{{ slf_sandbox_name }}\" {% endif -%} user_id=\"{{ slf_user_id }}\" access_token=\"{{ slf_access_token }}\"] %$!msg%\n"
+
+{% else %}
+
+$template KYPOSANDBOXFORWARDER,"<%PRI%>1 %TIMESTAMP:::date-rfc3339% %HOSTNAME% %$.my-app-name% %PROCID% %MSGID% [kypo {% if slf_sandbox_name -%} sandbox_name=\"{{ slf_sandbox_name }}\" {% endif -%} sandbox_id=\"{{ slf_sandbox_id }}\" pool_id=\"{{ slf_pool_id }}\"] %$!msg%\n"
+
+{% endif %}
 
 if not re_match($syslogtag, '{% for syslogtag_regex in slf_syslogtag_regexes -%} 
                                {% if loop.index != 1 %}|{% endif -%} 
