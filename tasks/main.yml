@@ -14,6 +14,11 @@
   include_tasks: assert-cloud-variables.yml
   when: not slf_local_env
 
+- name: Ensure rsyslog is installed
+  apt:
+    name: rsyslog
+    update_cache: yes
+
 - name: Include TLS configuration 
   include_tasks: configure-tls.yml
   when: slf_destination_protocol == "tls"
