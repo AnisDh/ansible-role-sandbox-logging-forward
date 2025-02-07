@@ -1,4 +1,4 @@
-# Ansible role - KYPO Sandbox Logging Forwarding
+# Ansible role - Sandbox Logging Forwarding
 
 This role provides forwarding of the local logs from the sandbox host to the specified remote host.
 
@@ -18,16 +18,16 @@ Mandatory parameters
 * `slf_destination` - A resolvable hostname or IP address of the destination log host.
 
 Other mandatory parameters that depend on the value of `slf_local_env` (default: `False`) parameter:
-1. **Cloud environment**: 
-    * `slf_sandbox_id` - Sandbox ID. 
+1. **Cloud environment**:
+    * `slf_sandbox_id` - Sandbox ID.
     * `slf_pool_id` - Pool ID.
-2. **Local environment**: 
+2. **Local environment**:
     * `slf_user_id` - User ID.
     * `slf_access_token` - Access token of the training instance.
-   
-Mandatory parameters - local environment 
+
+Mandatory parameters - local environment
 * `slf_user_id` - User ID.
-* `slf_access_token` - Access token of the training instance. 
+* `slf_access_token` - Access token of the training instance.
 
 Optional parameters
 * `slf_sandbox_name` - Sandbox name (default: `None`).
@@ -59,4 +59,4 @@ roles:
 
 ## Caution
 
-Please make sure you have synchronized time of the VMs with the desired remote system, e.g. your local computer. See [chrony](https://gitlab.ics.muni.cz/muni-kypo/ansible-roles/chrony) for Linux time configuration or [w32time](https://gitlab.ics.muni.cz/muni-kypo/ansible-roles/w32time) for Windows time configuration.
+* Please make sure you have synchronized time of the VMs with the desired remote system, e.g. your local computer. See [chrony](https://github.com/cyberrangecz/ansible-role-chrony.git) for Linux time configuration.
